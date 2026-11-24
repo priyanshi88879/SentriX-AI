@@ -100,18 +100,19 @@ const [threatPredictionError, setThreatPredictionError] = useState("");
   // ==================================================
   // BACKEND CONNECTION
   // ==================================================
+// Backend connection and dashboard loading
+useEffect(() => {
+  checkBackend();
+  loadDashboard();
+}, []);
 
-  useEffect(() => {
-    useEffect(() => {
+// Save phone number and load its risk history
+useEffect(() => {
   if (phoneNumber.trim()) {
     localStorage.setItem("sentrixPhoneNumber", phoneNumber.trim());
     loadRiskHistory();
   }
 }, [phoneNumber]);
-    checkBackend();
-    loadDashboard();
-  }, []);
-
   const checkBackend = async () => {
     try {
       const response = await fetch(`${API_BASE}/`);
